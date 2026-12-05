@@ -70,8 +70,9 @@ source .venv/Scripts/activate.bat  #Git Bash;
 ```
 
 ```bash
+python.exe -m pip install --upgrade pip # atualizar o pip antes no ambiente local
 pip install -r requirements.txt # para instalar o ollama direto do terminal
-cp .env.example .env # no CMD: copy .env.example .env
+cp .env.Example .env # no CMD: copy .env.example .env
 ```
 
 ## Configuração
@@ -116,7 +117,7 @@ LLM - O que mudou: Pontuação
 
 terminal usuário - Idioma da frase (pt = português, en = inglês): pt
 
-terminal usuário - Digite uma frase para corrigir: 
+terminal usuário - Digite uma frase para corrigir:
 
 Saída - Erro: Digite uma frase antes de enviar.
 
@@ -188,7 +189,7 @@ O programa grava registros simples em "logs/corretor.log":
 - Mesmo com a instrução proibindo, o modelo pode traduzir frases curtas ou quebradas ( por exemplo, about how pizza foi traduzida para o português)
 
   e acrescentou palavras na frase.
-- Já houve casos em que a LLM respondeu á frase como se fosse uma pergunta direcionada para ele. Esso foi reduzido com as marcas <frase> e em 
+- Já houve casos em que a LLM respondeu á frase como se fosse uma pergunta direcionada para ele. Esso foi reduzido com as marcas <frase> e em
 
   um exemplo no prompt, mas pode ocorrer vários outro erros não testados no modelo.
 - A mesma frase pode gerar explicações diferentes em execuções distintas.
