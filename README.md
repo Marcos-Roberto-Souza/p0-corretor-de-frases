@@ -72,7 +72,7 @@ source .venv/Scripts/activate.bat  #Git Bash;
 ```bash
 python.exe -m pip install --upgrade pip # atualizar o pip antes no ambiente local
 pip install -r requirements.txt # para instalar o ollama direto do terminal
-cp .env.Example .env # no CMD: copy .env.example .env
+cp .env.example .env # no CMD: copy .env.example .env
 ```
 
 ## Configuração
