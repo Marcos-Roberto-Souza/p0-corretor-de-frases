@@ -212,4 +212,4 @@ Modelo usado nos testes reais: 'lamma3.2' (Ollama local).
 
 ### Vídeo da execução
 
-Link: ( " https:// "  Para adicionar quando estiver pronto ).
+Link do Video:  https://youtu.be/hFjM4JbNHzM
