@@ -31,3 +31,13 @@ def test_resposta_vazia_vira_erro_claro(config):
     cliente = ClienteFalso(resposta=resposta_com(""))
     with pytest.raises(RespostaInvalida):
         corrigir_frase("oi", "pt", config, cliente)
+        
+        
+def test_correcao_com_texto_solto_e_recusada(config):
+    longo = "texto explicativo que o modelo não deveria devolver como frase. " * 4
+    cliente = ClienteFalso(
+        resposta=resposta_com(
+            f"Frase corrigida: {longo}\nO que mudou: Nada.")
+    )
+    with pytest.raises(RespostaInvalida):
+        corrigir_frase("que banana", "pt", config, cliente)

@@ -43,6 +43,45 @@ def test_remove_markdown_e_bloco_think():
         None,
     ],
 )
+
 def test_resposta_vazia_ou_fora_do_formato_e_recusada(resposta):
     with pytest.raises(RespostaInvalida):
         tratar_resposta(resposta)
+        
+def test_resposta_as_marcas_frase_da_resposta():
+    resposta = resposta_com(
+        "Frase corrigida: <frase>Que banana!</frase>\nO que mudou: Pontuação."
+    )
+    assert tratar_resposta(resposta).frase_corrigida == "Que banana!"
+
+
+def test_correcao_muito_maior_que_a_frase_e_recusada():
+    longo = "qeu a banana não é correto, pois banana é um substantivo comum." * 4
+    resposta = resposta_com(
+        f"Frase corrigida: {longo}\nO que mudou: Acento."
+    )
+    with pytest.raises(RespostaInvalida):
+        tratar_resposta(resposta, "que banana")
+        
+        
+def test_correcao_de_tamanho_normal_e_aceita():
+    resposta = resposta_com(
+        "Frase corrigida: Que banana!\nO que mudou: Maiúscula e pontuação."
+    )
+    assert tratar_resposta(resposta, "que banana").frase_corrigida == "Que banana!"
+    
+    
+def test_frase_igual_a_original_vira_nada_mudou():
+    resposta = resposta_com(
+        "Frase corrigida: I went to the market yesterday.\n"
+        "O que mudou: Maiúscula no início da frase."
+    )
+    correcao = tratar_resposta(resposta, "I went to the market yesterday.")
+    assert correcao.frase_corrigida == "I went to the market yesterday."
+    assert correcao.explicacao == "Nada mudou."
+    
+    
+def test_frase_diferente_da_original_mantem_a_explicacao_do_modelo():
+    resposta = resposta_com("Frase corrigida: Hello, how are you?\nO que mudou: Pontuação.")
+    assert tratar_resposta(resposta, "hello how are you").explicacao == "Pontuação."
+    
