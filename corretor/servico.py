@@ -31,7 +31,7 @@ def corrigir_frase(frase: str,
     try:
         mensagens = montar_mensagens(frase, idioma)
         resposta = chamar_modelo(config, mensagens, cliente)
-        correcao = tratar_resposta(resposta)
+        correcao = tratar_resposta(resposta, frase.strip())
     except ErroCorretor as erro:
         logger.warning(
             "correção falhou: erro=%s duracao=%.2fs",
