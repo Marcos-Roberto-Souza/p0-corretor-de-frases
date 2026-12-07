@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from corretor.erros import ConfiguracaoInvalida
 
 HOST_PADRAO = "http://localhost:11434"  # Definindo o host padrão
-MODELO_PADRAO = "llama3.2"  # Definindo um modelo local padrão se a conexão falhar
+MODELO_PADRAO = "llama3.2"  #Definindo um modelo local padrão se a conexão falhar
 TIMEOUT_PADRAO = 60.0  # Definindo um tempo máximo para resposta
 TEMPERATURA_PADRAO = 0.0
 MAX_TOKENS_PADRAO = 1024
