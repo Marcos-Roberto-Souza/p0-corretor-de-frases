@@ -44,3 +44,8 @@ def test_instrucao_manda_nao_responder_ao_conteudo_da_frase():
 def test_pergunta_digitada_continua_sendo_so_texto_a_corrigir():
     mensagens = montar_mensagens("how old you are", "en")
     assert mensagens[1]["content"] == "<frase>how old you are</frase>"
+    
+def test_instrucao_pede_os_rotulos_que_o_programa_espera():
+    instrucao = montar_mensagens("hello", "en")[0]["content"]
+    assert "Frase corrigida:" in instrucao
+    assert "O que mudou:" in instrucao
